@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/dev/.agent/**)",
+      "Bash(echo \"== C:/dev ==\"; ls -la \"C:/dev\" 2>/dev/null; echo \"== C:/dev/Advocacia ==\"; ls -la \"C:/dev/Advocacia\" 2>/dev/null)"
+    ]
+  }
+}

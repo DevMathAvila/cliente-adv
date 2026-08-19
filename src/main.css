@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* ---------------------------------------------------------------------------
+   Tema da marca — Dra. Tatiane Silva
+   Direção "Warm & Welcoming": teal acinzentado + bege/ocre/terra.
+   Serenidade com firmeza.
+--------------------------------------------------------------------------- */
+@plugin "daisyui/theme" {
+  name: "tatiane";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #f6f1e7; /* off-white quente, fundo principal (respiro) */
+  --color-base-200: #ece3d3; /* bege claro */
+  --color-base-300: #ddd0ba; /* bege mais fechado, elevação */
+  --color-base-content: #2b2621; /* quase-preto quente, texto corrido */
+
+  --color-primary: #b98a48; /* ocre/dourado — a assinatura */
+  --color-primary-content: #2b2621;
+
+  --color-secondary: #3e6b6e; /* teal médio */
+  --color-secondary-content: #f6f1e7;
+
+  --color-accent: #8a5a3b; /* terracota terroso */
+  --color-accent-content: #f6f1e7;
+
+  --color-neutral: #1f3a3d; /* teal profundo — âncora */
+  --color-neutral-content: #ece3d3;
+
+  --color-info: #3e6b6e;
+  --color-info-content: #f6f1e7;
+  --color-success: #4b6b4f;
+  --color-success-content: #f6f1e7;
+  --color-warning: #b98a48;
+  --color-warning-content: #2b2621;
+  --color-error: #9b4b3b;
+  --color-error-content: #f6f1e7;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Tipografia
+--------------------------------------------------------------------------- */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --hero-pin-height: 100svh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Texto com leve refinamento de rastreio para títulos serifados */
+.tracking-tightish {
+  letter-spacing: -0.015em;
+}
+
+/* ---------------------------------------------------------------------------
+   Efeito de scroll — foto "pinada" no fundo enquanto o conteúdo sobe
+--------------------------------------------------------------------------- */
+.hero-pin {
+  position: sticky;
+  top: 0;
+  height: var(--hero-pin-height);
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* O conteúdo que sobe por cima da foto pinada */
+.content-over {
+  position: relative;
+  z-index: 10;
+  background-color: var(--color-base-100);
+}
+
+/* Foto do hero, preenchendo o fundo */
+.hero-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+/* No celular (retrato) a foto paisagem corta na horizontal:
+   deslocamos o enquadramento pra manter a Tatiane centralizada. */
+@media (max-width: 640px) {
+  .hero-media {
+    object-position: 60% center;
+  }
+}
+
+/* Painel de texto do hero: ripado de madeira + luz de cove,
+   referência ao escritório real da Tatiane. */
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-base-100);
+}
+
+/* ripado vertical, bem discreto */
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 43px,
+    color-mix(in srgb, var(--color-base-content) 5%, transparent) 43px,
+    color-mix(in srgb, var(--color-base-content) 5%, transparent) 44px
+  );
+  pointer-events: none;
+}
+
+/* luz quente vindo de cima, como a iluminação de cove do escritório */
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -18%;
+  left: -12%;
+  width: 62%;
+  height: 78%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-primary) 28%, transparent),
+    transparent
+  );
+  filter: blur(50px);
+  pointer-events: none;
+  animation: cove-glow 16s ease-in-out infinite alternate;
+}
+
+@keyframes cove-glow {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.8;
+    transform: translate3d(12px, 14px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel::before {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Indicador de rolagem */
+.scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile — linha do tempo dos princípios (só < 640px; desktop usa o ledger)
+--------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  .m-timeline {
+    position: relative;
+  }
+  .m-timeline .m-tl-item {
+    position: relative;
+    padding-left: 3.25rem;
+    padding-bottom: 1.75rem;
+  }
+  .m-timeline .m-tl-item:last-child {
+    padding-bottom: 0;
+  }
+  /* fio dourado contínuo ligando as bolinhas */
+  .m-timeline .m-tl-item::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 8px;
+    bottom: -8px;
+    width: 2px;
+    background: color-mix(in srgb, var(--color-primary) 38%, transparent);
+  }
+  .m-timeline .m-tl-item:last-child::before {
+    display: none;
+  }
+  .m-tl-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.8rem;
+    /* anel na cor do fundo da seção (base-200) para "descolar" do fio */
+    box-shadow: 0 0 0 4px var(--color-base-200);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Revelação no scroll
+--------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.08s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.16s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.24s;
+}
+
+/* Linha decorativa sob os títulos de seção */
+.eyebrow {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Monograma placeholder da foto */
+.monogram {
+  background:
+    radial-gradient(120% 120% at 30% 20%, #3e6b6e 0%, #1f3a3d 55%, #12262a 100%);
+}
+
+/* Navbar sólida: fundo creme opaco, com uma linha discreta embaixo */
+.site-nav {
+  color: var(--color-neutral);
+  background-color: var(--color-base-100);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-base-300) 85%, transparent);
+  transition: box-shadow 0.4s ease;
+}
+
+.site-nav.is-scrolled {
+  box-shadow: 0 6px 20px -14px rgba(43, 38, 33, 0.5);
+}
+
+/* Sublinhado ocre que cresce da esquerda para a direita nos links */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: 100%;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-media {
+    animation: none;
+    transform: none;
+  }
+  .scroll-cue {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
